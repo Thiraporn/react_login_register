@@ -3,7 +3,7 @@ import { useModal } from "@/context/ModalProvider";
 import { PageHeader, ToggleSwitch } from "@/components/ui-elements";
 import { useEffect, useState } from "react";
 import { Monitor, Users } from "lucide-react";
-import { ICON_MAP } from "../IconPicker";
+//import { ICON_MAP } from "../IconPicker";
 import { MenuGroup, Permission, Role } from "@/types";
 import { getIcon } from "@/utils";
 

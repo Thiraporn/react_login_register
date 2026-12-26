@@ -11,10 +11,11 @@ import {
   ManageMenus,
   ManageUsers,
   ManagePermissions,
-} from "@/components/views";
+} from "@/components/views/pages";
 import NormalizePath from "@/context/NormalizePath";
 import ModalProvider from "@/context/ModalProvider";
 import ProtectedRoute from "@/context/ProtectedRoute";
+import OlistDashboardPage from "./components/views/dashboards/pages/OlistDashboardPage";
 function App() {
   return (
     <>
@@ -36,6 +37,7 @@ function App() {
               <Route path="/ManageMenus" element={<ProtectedRoute> <ManageMenus /> </ProtectedRoute>} />
               <Route path="/ManageUsers" element={<ProtectedRoute><ManageUsers /></ProtectedRoute>} />
               <Route path="/ManagePermissions" element={<ProtectedRoute><ManagePermissions /></ProtectedRoute>} />
+              <Route path="/OlistDashboardPage" element={<ProtectedRoute><OlistDashboardPage /></ProtectedRoute>} />
             </Route>
           </Route>
           <Route path="*" element={<Page404 />} />

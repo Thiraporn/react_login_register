@@ -22,7 +22,8 @@ export const PersistLogin = () => {
             setLoading(true);
             try {
                 const accessToken = await refresh();
-                console.log("ACCESS TOKEN after refresh:", accessToken);
+                console.log("ACCESS TOKEN after refresh:");
+                //console.log("ACCESS TOKEN after refresh:", accessToken);
                 //Menu ,Permission
                 await initializeAuthorized(accessToken);
 
@@ -73,7 +74,7 @@ export const PersistLogin = () => {
 
     useEffect(() => {
         console.log(`isLoading: ${isLoading}`);
-        console.log(`@@@@====>: ${JSON.stringify(auth?.accessToken)}`);
+        //console.log(`@@@@====>: ${JSON.stringify(auth?.accessToken)}`);
 
     }, [isLoading]);
 

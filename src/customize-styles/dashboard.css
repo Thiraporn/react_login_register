@@ -1,0 +1,1416 @@
+/* CSS นี้ใช้กับ Component ทั้งหมดที่สร้างด้านบน โดยไม่ต้องเขียน CSS แยกทุก Chart */
+
+/* =====================================================
+   GREEN MODERN DASHBOARD + PORTFOLIO HOME
+   Primary: rgb(176 219 156)
+   Framework: React + CSS
+===================================================== */
+/* =====================================================
+   GREEN MODERN DASHBOARD + PORTFOLIO HOME
+   Primary: rgb(176 219 156)
+   Framework: React + CSS
+===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL THEME
+===================================================== */
+
+.dashboard-layout {
+    --primary: rgb(176 219 156);
+    --primary-dark: #365D35;
+    --primary-accent: #548B48;
+    --primary-light: #EAF4E3;
+    --primary-hover: #426B3E;
+
+    --background: #F5F8F2;
+    --surface: #FFFFFF;
+    --surface-hover: #F5F8F2;
+
+    --border: #DCE8D5;
+
+    --text-primary: #24452C;
+    --text-secondary: #64748B;
+    --text-muted: #94A3B8;
+
+    --success: #16A34A;
+    --danger: #DC2626;
+    --warning: #D97706;
+    --info: #0284C7;
+
+    --shadow-sm: 0 2px 8px rgba(54, 93, 53, 0.04);
+    --shadow-md: 0 4px 15px rgba(54, 93, 53, 0.08);
+    --shadow-lg: 0 10px 25px rgba(54, 93, 53, 0.12);
+
+    --radius-sm: 7px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    box-sizing: border-box;
+
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-layout *,
+.dashboard-layout *::before,
+.dashboard-layout *::after {
+    box-sizing: border-box;
+}
+
+.dashboard-layout button,
+.dashboard-layout input,
+.dashboard-layout select,
+.dashboard-layout textarea {
+    font: inherit;
+}
+
+.dashboard-layout button {
+    cursor: pointer;
+}
+
+.dashboard-layout a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =====================================================
+   2. DARK MODE THEME
+===================================================== */
+
+.dashboard-layout.dark {
+    --background: #0F172A;
+    --surface: #1E293B;
+    --surface-hover: #334155;
+
+    --border: #334155;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+
+    --primary-light: rgba(176, 219, 156, 0.15);
+}
+
+
+/* =====================================================
+   3. DASHBOARD LAYOUT
+===================================================== */
+
+.dashboard-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1600px;
+
+    padding: 28px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   4. SIDEBAR
+===================================================== */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 16px;
+
+    background: var(--primary-dark);
+    color: white;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 45px;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    background: var(--primary);
+    color: var(--primary-dark);
+
+    border-radius: 10px;
+}
+
+.sidebar-section {
+    margin-bottom: 14px;
+
+    color: #B8CCB0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px;
+
+    background: transparent;
+    color: #DCE8D5;
+
+    border: none;
+    border-radius: 9px;
+
+    text-align: left;
+    font-size: 13px;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-item:hover {
+    background: var(--primary-hover);
+    color: white;
+}
+
+.sidebar-item.active {
+    background: var(--primary-accent);
+    color: white;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #DCE8D5;
+    font-size: 12px;
+}
+
+.sidebar-footer small {
+    display: block;
+    margin-top: 5px;
+    color: #B8CCB0;
+}
+
+
+/* =====================================================
+   5. HEADER
+===================================================== */
+
+.header {
+    min-height: 85px;
+    padding: 18px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header h2 {
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.header p {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.search-box input {
+    width: 130px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    color: var(--primary-dark);
+}
+
+
+/* =====================================================
+   6. PAGE HEADER
+===================================================== */
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.page-header p {
+    margin-top: 7px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   7. ANALYTICS PAGE
+===================================================== */
+
+.analytics-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* KPI GRID */
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+/* CHART GRID */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   8. KPI STAT CARD
+===================================================== */
+
+.stat-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 150px;
+    height: 100%;
+
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* HEADER */
+
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-card-title {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ICON */
+
+.stat-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+    color: var(--primary-accent);
+
+    border-radius: 12px;
+}
+
+/* VALUE */
+
+.stat-card-body {
+    margin-top: 20px;
+}
+
+.stat-card-value {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+/* KPI DARK MODE */
+
+.dark .stat-card {
+    background: #1E293B;
+    border-color: #334155;
+}
+
+.dark .stat-card-title {
+    color: #94A3B8;
+}
+
+.dark .stat-card-value {
+    color: #F8FAFC;
+}
+
+.dark .stat-card-icon {
+    background: rgba(176, 219, 156, 0.15);
+    color: #B0DB9C;
+}
+
+
+/* =====================================================
+   9. KPI CHANGE
+===================================================== */
+
+.stat-change {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.positive,
+.negative {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    font-weight: 600;
+}
+
+.positive {
+    color: var(--success);
+}
+
+.negative {
+    color: var(--danger);
+}
+
+
+/* =====================================================
+   10. CHART CARD
+===================================================== */
+
+.chart-card {
+    min-width: 0;
+    width: 100%;
+
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: box-shadow 0.2s ease;
+}
+
+.chart-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.chart-header {
+    margin-bottom: 20px;
+}
+
+.chart-header h3 {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.chart-header p {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.chart-content {
+    width: 100%;
+    min-width: 0;
+    min-height: 250px;
+}
+
+
+/* =====================================================
+   11. TABLE
+===================================================== */
+
+.data-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+}
+
+.data-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: var(--surface);
+    font-size: 13px;
+}
+
+.data-table th {
+    padding: 13px;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 14px 13px;
+
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+}
+
+.data-table tr:hover td {
+    background: var(--surface-hover);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-cell {
+    padding: 30px !important;
+
+    color: var(--text-muted) !important;
+    text-align: center !important;
+}
+
+
+/* =====================================================
+   12. FILTER
+===================================================== */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+
+    padding: 18px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filter-field label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.filter-field input,
+.filter-field select {
+    padding: 9px 12px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 13px;
+    outline: none;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 3px rgba(176, 219, 156, 0.25);
+}
+
+.filter-bar button {
+    padding: 10px 18px;
+
+    background: var(--primary-accent);
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    transition: background 0.2s ease;
+}
+
+.filter-bar button:hover {
+    background: var(--primary-dark);
+}
+
+
+/* =====================================================
+   13. BUTTONS
+===================================================== */
+
+.btn-primary {
+    padding: 10px 18px;
+
+    background: var(--primary-accent);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    padding: 10px 18px;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+}
+
+
+/* =====================================================
+   14. STATUS BADGES
+===================================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.status-warning {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.status-danger {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.status-info {
+    background: #E0F2FE;
+    color: #075985;
+}
+
+
+/* =====================================================
+   15. LOADING & ERROR
+===================================================== */
+
+.dashboard-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    min-height: 350px;
+
+    color: var(--text-secondary);
+}
+
+.loading-spinner {
+    width: 35px;
+    height: 35px;
+
+    border: 3px solid var(--border);
+    border-top-color: var(--primary-accent);
+
+    border-radius: 50%;
+
+    animation: dashboard-spin 0.8s linear infinite;
+}
+
+@keyframes dashboard-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.error-state {
+    padding: 25px;
+
+    background: #FEF2F2;
+    color: var(--danger);
+
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   16. EMPTY STATE
+===================================================== */
+
+.empty-state {
+    padding: 45px 20px;
+
+    background: var(--surface);
+    color: var(--text-secondary);
+
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   17. SCROLLBAR
+===================================================== */
+
+.dashboard-layout {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+}
+
+.dashboard-layout *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+.dashboard-layout *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dashboard-layout *::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.dashboard-layout *::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-accent);
+}
+
+
+/* =====================================================
+   18. ACCESSIBILITY
+===================================================== */
+
+.dashboard-layout button:focus-visible,
+.dashboard-layout a:focus-visible,
+.dashboard-layout input:focus-visible,
+.dashboard-layout select:focus-visible {
+    outline: 2px solid var(--primary-accent);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   19. PORTFOLIO HOME
+===================================================== */
+
+.portfolio-home {
+    --background: #F5F8F2;
+    --surface: #FFFFFF;
+    --border: #DCE8D5;
+
+    --text-primary: #24452C;
+    --text-secondary: #64748B;
+
+    --primary: rgb(176 219 156);
+    --primary-dark: #365D35;
+    --primary-accent: #548B48;
+    --primary-light: #EAF4E3;
+
+    --shadow-sm: 0 2px 8px rgba(54, 93, 53, 0.04);
+    --shadow-md: 0 4px 15px rgba(54, 93, 53, 0.08);
+    --shadow-lg: 0 10px 25px rgba(54, 93, 53, 0.12);
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 32px;
+
+    background: linear-gradient(90deg,
+            #468585,
+            #50B498,
+            #9CDBA6,
+            #DEF9C4);
+}
+
+.portfolio-container {
+    width: 100%;
+    max-width: 1500px;
+
+    min-height: calc(100vh - 64px);
+
+    margin: 0 auto;
+
+    background: var(--background);
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* =====================================================
+   20. PORTFOLIO BANNER
+===================================================== */
+
+.portfolio-banner {
+    position: relative;
+    overflow: hidden;
+
+    padding: 55px 50px;
+
+    color: white;
+
+    background: linear-gradient(120deg,
+            #365D35,
+            #468585,
+            #50B498);
+}
+
+.portfolio-banner-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 850px;
+}
+
+.portfolio-subtitle {
+    display: inline-block;
+
+    margin-bottom: 15px;
+    padding: 7px 14px;
+
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+
+    color: #EAF4E3;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.portfolio-banner h1 {
+    margin: 0 0 16px;
+
+    color: white;
+
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.portfolio-description {
+    max-width: 700px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.portfolio-banner-icon {
+    position: absolute;
+
+    right: 60px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* =====================================================
+   21. PORTFOLIO CONTENT
+===================================================== */
+
+.portfolio-content {
+    padding: 38px 42px 50px;
+}
+
+.portfolio-category {
+    margin-bottom: 42px;
+}
+
+.portfolio-category:last-child {
+    margin-bottom: 0;
+}
+
+.portfolio-category-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.portfolio-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    border-radius: 12px;
+
+    background: var(--primary-light);
+    color: var(--primary-accent);
+}
+
+.portfolio-category-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.portfolio-category-info h2 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.portfolio-category-info p {
+    margin: 5px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.portfolio-project-count {
+    padding: 6px 12px;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   22. PORTFOLIO PROJECT GRID
+===================================================== */
+
+.portfolio-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,
+            minmax(250px, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =====================================================
+   23. PORTFOLIO PROJECT CARD
+===================================================== */
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 220px;
+
+    padding: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow-md);
+}
+
+.portfolio-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 16px;
+}
+
+.portfolio-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--text-primary);
+
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.portfolio-card p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.portfolio-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    width: fit-content;
+
+    margin-top: auto;
+    padding-top: 20px;
+
+    color: var(--primary-accent);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: color 0.2s ease;
+}
+
+.portfolio-card-link:hover {
+    color: var(--primary-dark);
+}
+
+
+/* =====================================================
+   24. PORTFOLIO MORE
+===================================================== */
+
+.portfolio-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 35px;
+}
+
+.portfolio-more a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 24px;
+
+    background: var(--primary-dark);
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.portfolio-more a:hover {
+    background: var(--primary-accent);
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   25. RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-home {
+        padding: 22px;
+    }
+
+    .portfolio-content {
+        padding: 30px;
+    }
+
+    .portfolio-banner {
+        padding: 45px 35px;
+    }
+
+    .portfolio-banner-icon {
+        right: 30px;
+        width: 110px;
+        height: 110px;
+    }
+}
+
+
+/* =====================================================
+   26. RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+
+        padding: 14px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar-item {
+        width: auto;
+        min-width: max-content;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 16px;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 16px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .portfolio-home {
+        padding: 12px;
+    }
+
+    .portfolio-container {
+        min-height: calc(100vh - 24px);
+        border-radius: 14px;
+    }
+
+    .portfolio-banner {
+        padding: 38px 25px;
+    }
+
+    .portfolio-banner-icon {
+        display: none;
+    }
+
+    .portfolio-content {
+        padding: 25px 20px 35px;
+    }
+
+    .portfolio-category {
+        margin-bottom: 32px;
+    }
+
+    .portfolio-category-info h2 {
+        font-size: 17px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fit,
+                minmax(220px, 1fr));
+
+        gap: 14px;
+    }
+}
+
+
+/* =====================================================
+   27. RESPONSIVE - SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .stat-card,
+    .chart-card {
+        padding: 17px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-field,
+    .filter-field input,
+    .filter-field select,
+    .filter-bar button {
+        width: 100%;
+    }
+
+    .portfolio-home {
+        padding: 0;
+    }
+
+    .portfolio-container {
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .portfolio-banner {
+        padding: 32px 20px;
+    }
+
+    .portfolio-banner h1 {
+        font-size: 28px;
+    }
+
+    .portfolio-description {
+        font-size: 13px;
+    }
+
+    .portfolio-content {
+        padding: 25px 16px 35px;
+    }
+
+    .portfolio-category-header {
+        gap: 10px;
+    }
+
+    .portfolio-category-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .portfolio-category-info h2 {
+        font-size: 15px;
+    }
+
+    .portfolio-project-count {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-card {
+        min-height: 190px;
+        padding: 18px;
+    }
+}
+
+
+/* =====================================================
+   28. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-layout *,
+    .dashboard-layout *::before,
+    .dashboard-layout *::after,
+    .portfolio-home *,
+    .portfolio-home *::before,
+    .portfolio-home *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

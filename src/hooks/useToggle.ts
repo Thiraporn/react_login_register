@@ -9,7 +9,7 @@ export const useToggle = (key, initValue) => {
         const next =
             typeof nextValue === "boolean" ? nextValue : !prev;
 
-        console.log("TOGGLE", key, "=>", next);
+        //console.log("TOGGLE", key, "=>", next);
         return next;
         });
     };

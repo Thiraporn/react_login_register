@@ -17,12 +17,21 @@ const useAxiosPrivate = () => {
         //Request interceptor
         const requestIntercept = axiosPrivate.interceptors.request.use(
             config => {
-                if (!config.headers['Authorization']) {//ทุก request จะ “แปะ token อัตโนมัติ”
+                //  console.log("REQUEST INTERCEPTOR:", {
+                //     url: `${config.baseURL ?? ""}${config.url ?? ""}`,
+                //     method: config.method,
+                //     hasToken: !!auth?.accessToken,
+                //     });
+
+                //if (!config.headers['Authorization']) {//ทุก request จะ “แปะ token อัตโนมัติ”
+                if (auth?.accessToken && !config.headers["Authorization"]) {
                     config.headers['Authorization'] = `Bearer ${auth?.accessToken}`;
 
                 }
                 return config;
             }, (error) =>  Promise.reject(error)  );
+
+       
        
         // ======================
         // RESPONSE: global error handler
@@ -55,7 +64,7 @@ const useAxiosPrivate = () => {
                         return axiosPrivate(prevRequest);
                  } catch (err: any) {
                         console.log("REFRESH FAIL:", err?.response?.status);
-                        console.log("REFRESH DATA:", err?.response?.data);
+                        //console.log("REFRESH DATA:", err?.response?.data);
                         //sessionStorage.setItem("lastPath", window.location.pathname);
                         // เก็บ path เฉพาะตอนที่ไม่ใช่ login
                         if (window.location.pathname !== "/login" && window.location.pathname !== "/Unauthorized") {

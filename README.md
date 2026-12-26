@@ -104,13 +104,39 @@ Manage application menus and submenus dynamically through the administration pan
 
 After creating a menu, users can view the menu hierarchy by hovering over the navigation bar.
 
-![Home-Screen-Menu](documents/images/Home-Screen-Menu2.png)
+![Home-Screen-Menu](documents/images/Home-Profile.png)
+
+
+![Menu-List](documents/images/Menu-List.png)
 
 ### 🛡️ Role & Permission Management
 
 Configure role-based permissions and control user access to system features.
 
 ![ManagePermissions](documents/images/ManagePermissions-Screen.png)
+## 🚀 Version
+
+## `1.0.0-SNAPSHOT` → Initial Release
+- Initial Spring Boot project setup
+- Integrated authentication-service plugin
+## `1.0.1` → Migrated frontend from Create React App (CRA) to Vite
+**Branch:** `main`  
+**Release Date:** 23/02/2026 – 7:00 PM
+
+## `1.0.2` → Features
+**Branch:** `main`  
+**Release Date:** 26/12/2026 – 7:00 PM 
+- Added Sales Performance Dashboard functionality
+- Added Homepage
+- Added Contact page
+- Upgraded project to Kotlin
+- Added basic Revenue Analytics Dashboard
+- Added basic Customer Analytics Dashboard
+- Added basic Delivery Analytics Dashboard
+- Added basic Sales Analytics Dashboard
+- Added basic Seller and Product Analytics Dashboard
+- Migrated dashboard data
+- Hidden the Registration page 
 
 
 <!--deploy react UI on netlify  https://app.netlify.com/projects/login-register-ui-demo/overview  user github -->

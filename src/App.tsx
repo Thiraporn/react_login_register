@@ -16,6 +16,8 @@ import NormalizePath from "@/context/NormalizePath";
 import ModalProvider from "@/context/ModalProvider";
 import ProtectedRoute from "@/context/ProtectedRoute";
 import OlistDashboardPage from "./components/views/dashboards/pages/OlistDashboardPage";
+import PMPlanCalendar from "./components/views/pm-management/PMPlanCalendar";
+import { EquipmentManagement, PMApproval, PMDashboard, PMHistory, PMNotification, PMReport } from "./components/views/pm-management";
 function App() {
   return (
     <>
@@ -38,6 +40,15 @@ function App() {
               <Route path="/ManageUsers" element={<ProtectedRoute><ManageUsers /></ProtectedRoute>} />
               <Route path="/ManagePermissions" element={<ProtectedRoute><ManagePermissions /></ProtectedRoute>} />
               <Route path="/OlistDashboardPage" element={<ProtectedRoute><OlistDashboardPage /></ProtectedRoute>} />
+              <Route path="/PmPlanning" element={<ProtectedRoute><PMPlanCalendar /></ProtectedRoute>} />
+              <Route path="/PmApproval" element={<ProtectedRoute><PMApproval /></ProtectedRoute>} />
+              <Route path="/PMDashboard" element={<ProtectedRoute><PMDashboard /></ProtectedRoute>} />
+              <Route path="/PMHistory" element={<ProtectedRoute><PMHistory /></ProtectedRoute>} />
+              <Route path="/PMNotification" element={<ProtectedRoute><PMNotification /></ProtectedRoute>} />
+              <Route path="/PMReport" element={<ProtectedRoute><PMReport /></ProtectedRoute>} />
+              <Route path="/EquipmentManagement" element={<ProtectedRoute><EquipmentManagement /></ProtectedRoute>} />
+
+
             </Route>
           </Route>
           <Route path="*" element={<Page404 />} />
